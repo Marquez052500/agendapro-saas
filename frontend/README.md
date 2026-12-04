@@ -1,75 +1,18 @@
-# React + TypeScript + Vite
+# AgendaPro SaaS — Plataforma Multi-Tenant de Agendamiento e Inteligencia Operativa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema Full-Stack diseñado para negocios de servicios (droguerías con consultorio, clínicas, barberías y centros estéticos) que centraliza reservas públicas 24/7, gestión operativa de especialistas y analítica financiera en tiempo real.
 
-Currently, two official plugins are available:
+## Arquitectura y Stack Tecnológico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Backend (Python)
+* **FastAPI:** API RESTful asíncrona con documentación automática OpenAPI/Swagger.
+* **PostgreSQL (Neon) + SQLAlchemy:** Modelado relacional multi-tenant con aislamiento estricto por `business_id`.
+* **Seguridad JWT + Passlib:** Autenticación basada en tokens y contraseñas encriptadas.
+* **Motor de Disponibilidad:** Cálculo dinámico de cupos descontando jornadas laborales, descansos y validación de cruces de horario (`409 Conflict`).
 
-## React Compiler
+### Frontend (React + TypeScript)
+* **React 18 + TypeScript + Vite:** Interfaz espacial de pantalla completa con *Dynamic Island* superior, *Bento Grid* asimétrico y *Floating Dock*.
+* **Tailwind CSS + Framer Motion:** Micro-interacciones físicas, tarjetas *Spotlight* con seguimiento de cursor y transiciones fluidas.
+* **Three.js + Recharts:** Visualización volumétrica 3D de rendimiento por servicio y gráficas financieras en vivo.
+* **Agenda Interactiva:** Cuadrícula horaria con reprogramación mediante *Drag & Drop*, línea de tiempo en vivo y exportación a CSV.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
